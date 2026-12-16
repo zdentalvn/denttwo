@@ -87,6 +87,18 @@ PUT /api/serviceinfo/any?service_id=79016&service_history_id=165938
 Trả về `{"message":"Updated successfully."}`. Định dạng `modified_date` là
 `YYYY-MM-DD HH:MM:SS` **giờ địa phương**, không có `T`/`Z`.
 
+### Khi nào app lưu
+
+Lưu **không** xảy ra khi bấm OK trong wizard setup, cũng không theo Ctrl+S. App tự lưu theo
+chu kỳ: trường `auto_save` của bản ghi `service` (giá trị gặp: `7`) là số phút giữa hai lần
+lưu tự động. Quan sát: khởi động 14:47, PUT + multiupload xuất hiện 15:20 dù không thao tác
+gì thêm — tức bộ đếm chạy nền, không phụ thuộc thao tác.
+
+Hệ quả cho giả lập: muốn chứng minh chiều ghi, có thể (a) chờ hết chu kỳ, hoặc (b) phát lại
+đúng byte đã bắt được. Cả hai đều dùng cùng một request.
+
+Mỗi lần lưu, app tải **toàn bộ** gói ca lên lại (27 MB cho ca mẫu), không chỉ phần thay đổi.
+
 ### s3url — xin presign
 
 ```

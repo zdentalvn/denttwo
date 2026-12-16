@@ -26,13 +26,16 @@ Cập nhật: 2026-12-16.
   `Successfully uploaded N files!`, lưu `serviceinfo` vào fixture.
 - Chứng minh end-to-end: tải ca offline → render 3D → đổi tên setup → PUT + multiupload →
   toolbar chuyển sang chế độ setup. Đã lưu thành công một lần qua server thật.
+- Phát lại đúng byte đã bắt được vào stub: `PERSIST added` + `SAVED …/Setup01.zip`, gói nằm
+  trong `s3store` và phục vụ lại được offline.
+- Xác định "Setup List" đọc từ `.prj` trong gói, không từ `serviceinfo`; và app lưu theo chu
+  kỳ chứ không theo nút OK.
 - Bộ script điều khiển UI elevated + DPI-aware (chụp, click, gõ, liệt kê cửa sổ).
 
 ## Đang dở
 
-- **Lần lưu setup thứ hai chưa hoàn tất offline.** PUT + multipart đã bắt đủ byte, nhưng lần
-  đó stub đang ở chế độ passthrough nên upload đi lên thật và `ETIMEDOUT`; cần lặp lại khi đã
-  tắt `fw.flag` để thấy `PERSIST added` + `SAVED` và xác nhận setup mới trong "Setup List".
+- Xác định chu kỳ tự lưu chính xác: đã biết app lưu theo `auto_save` (7), không lưu khi bấm
+  OK; chưa đo được mốc thời gian và chưa xác nhận có lưu khi thoát.
 - Chưa chụp được `POST /api/service` (tạo ca mới) và nhóm `coupon*`/`ai-match*`/`file_*`.
 
 ## Chưa làm

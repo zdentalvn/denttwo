@@ -102,13 +102,37 @@ REQ GET s3.ezdentone.com/__s3/2896/78964/79016/165938/Setup.zip
 
 và viewport 3D hiện mô hình. Đây là mốc "đã offline".
 
-## 6. Tạo setup mới (để kiểm tra chiều ghi)
+## 6. Kiểm tra chiều ghi
 
-1. Click vào **viewport 3D** trước — nút "New Setup" chỉ được enable sau cú click này.
-2. Bấm "New Setup", nhập tên, OK.
-3. `orm.log` phải có `REQ PUT …/api/serviceinfo/any` rồi `REQ POST …/multiupload`, theo sau là
-   `PERSIST … added` và `SAVED 2896/…/<tên>.zip`.
-4. Khởi động lại app: setup mới phải xuất hiện trong "Setup List" và tải được từ `s3store`.
+### Cách chắc chắn: phát lại byte đã bắt
+
+Không phụ thuộc giao diện. `lab/captures/multiupload.txt` mô tả đúng body; dùng lại file zip
+mẫu để dựng body và gửi:
+
+```powershell
+$u = "https://orm.ezdentone.com/api/serviceinfo/any?service_id=79016&service_history_id=165938"
+# body: {"info":"{\n \"setup\" : \"2896\\78964\\79016\\165938\\Setup01.zip\"\n}\n","modified_date":"…"}
+curl.exe -k -X PUT --data-binary "@body.json" -H "Content-Type: application/json" $u
+curl.exe -k -X POST --data-binary "@upload.bin" -H "Content-Type: multipart/form-data; boundary=…" https://s3.ezdentone.com/multiupload
+```
+
+Phải thấy `PERSIST … added` và `SAVED 2896/…/Setup01.zip`. **Chú ý:** truyền body qua
+PowerShell bằng chuỗi sẽ bị bóc dấu nháy — luôn dùng file với `--data-binary "@file"`.
+
+### Cách qua giao diện
+
+1. Click **viewport 3D** trước — nút "New Setup" chỉ enable sau cú click này. Với cửa sổ
+   3072×1824, viewport ở khoảng `1540,1000`.
+2. Bấm "New Setup" (`145,386`), nhập tên, OK.
+3. Hộp "Start Guide - New Setup" hiện ra; đóng bằng nút Close (`1975,1265`), hoặc tick
+   "Don't show again" (`1064,1264`).
+4. Thanh dưới: mũi tên `1487,1770` → `1740,1770`, rồi OK `1985,1770`.
+5. Setup mới hiện trong cây. **Nhưng** app chưa gửi gì: phải chờ chu kỳ tự lưu
+   (`auto_save`, 7 phút) hoặc đóng app.
+6. Sau khi có `PERSIST` + `SAVED`, kill app và mở lại: setup mới phải còn trong "Setup List"
+   và tải được từ `s3store`.
+
+Toạ độ trên là của cửa sổ 3072×1824 tại `0,0`, scale 150 %.
 
 ## 7. Gỡ
 
@@ -129,6 +153,8 @@ certutil -delstore Root "orm.ezdentone.com"
 | Log có `UPERR ETIMEDOUT` | đang ở chế độ forward mà không có mạng |
 | "Already exist OneDESIGN." | còn instance cũ, phải kill (kể cả tiến trình elevated) |
 | Nút "New Setup" xám | chưa click viewport 3D |
+| Bấm OK mà không có request | bình thường — app lưu theo chu kỳ, không lưu khi OK |
+| Hộp "Start Guide" che màn hình | đóng ở `1975,1265`; toạ độ lệch một chút là trượt |
 | Chuỗi Hàn thành `?` | response không phải UTF-8 |
 
 ## Ghi chú về điều khiển UI

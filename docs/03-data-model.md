@@ -90,6 +90,10 @@ crowding, diastemata, class1/2/3, open/ deep bite, midline…), `shipping_addres
 
 Đường dẫn dùng **backslash**, tương đối so với bucket. Mỗi setup là một dòng như vậy.
 
+Chỉ trường này **không** quyết định nội dung "Setup List" trong giao diện: danh sách đó đọc từ
+project `.prj` bên trong gói zip. Thêm một dòng vào `serviceinfo` mà không tải gói mới lên thì
+lần khởi động sau setup mới vẫn **không** hiện. `serviceinfo` là chỉ mục, `.prj` mới là dữ liệu.
+
 ## Ẩn danh hoá
 
 Dữ liệu mẫu trong `lab/fixtures/` lấy từ một ca thật đã chạy trong lab: bệnh nhân
