@@ -90,9 +90,29 @@ crowding, diastemata, class1/2/3, open/ deep bite, midline…), `shipping_addres
 
 Đường dẫn dùng **backslash**, tương đối so với bucket. Mỗi setup là một dòng như vậy.
 
-Chỉ trường này **không** quyết định nội dung "Setup List" trong giao diện: danh sách đó đọc từ
-project `.prj` bên trong gói zip. Thêm một dòng vào `serviceinfo` mà không tải gói mới lên thì
-lần khởi động sau setup mới vẫn **không** hiện. `serviceinfo` là chỉ mục, `.prj` mới là dữ liệu.
+Trường này chỉ là **chỉ mục**. "Setup List" trong giao diện đọc từ project `.prj` của **bản sao
+đang làm việc trên máy**:
+
+```
+<installdir>\Temp\<ServiceID>\<ServiceHistoryID>\<ServiceID>_<ServiceHistoryID>.prj
+```
+
+Thư mục đó cũng chứa `SetupFileDate.ini`:
+
+```ini
+[SetupDate]
+Date=2026-12-10 09:38:05
+PrjChanged=1
+```
+
+`Date` là mốc `modified_date` của `serviceinfo` ứng với bản đang giữ. Khi mở ca, app so `Date`
+với `modified_date` trên server: bằng nhau thì **không** tải gói (đó là lý do một lần khởi động
+không phát sinh `GET /s3url`), khác nhau thì tải. `PrjChanged=1` là cờ "có thay đổi cục bộ, cần
+đẩy lên" — chính cờ này, chứ không phải cú bấm OK, quyết định lần lưu kế tiếp có gửi PUT +
+multiupload hay không.
+
+Hệ quả: thêm một dòng vào `serviceinfo` mà không tải gói mới lên thì setup mới **không** hiện —
+danh sách nằm trong `.prj`, không nằm trong `serviceinfo`.
 
 ## Ẩn danh hoá
 

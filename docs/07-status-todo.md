@@ -28,14 +28,18 @@ Cập nhật: 2026-12-16.
   toolbar chuyển sang chế độ setup. Đã lưu thành công một lần qua server thật.
 - Phát lại đúng byte đã bắt được vào stub: `PERSIST added` + `SAVED …/Setup01.zip`, gói nằm
   trong `s3store` và phục vụ lại được offline.
-- Xác định "Setup List" đọc từ `.prj` trong gói, không từ `serviceinfo`; và app lưu theo chu
-  kỳ chứ không theo nút OK.
+- Điều khiển được toàn bộ wizard setup **offline** bằng input thật (click/typing gửi bằng
+  `SendInput`, DPI-aware): tạo `Setup03`, qua Occ Plane → Arch → Tooth Setup → OK, setup nằm
+  trong cây với `Layer: 1`.
+- "Setup List" đọc từ `.prj` trong thư mục làm việc cục bộ, không từ `serviceinfo`; mở ca so
+  `SetupFileDate.ini` với `serviceinfo.modified_date` nên lần khởi động có sẵn bản cục bộ thì
+  **không** tải lại gói.
 - Bộ script điều khiển UI elevated + DPI-aware (chụp, click, gõ, liệt kê cửa sổ).
 
 ## Đang dở
 
-- Xác định chu kỳ tự lưu chính xác: đã biết app lưu theo `auto_save` (7), không lưu khi bấm
-  OK; chưa đo được mốc thời gian và chưa xác nhận có lưu khi thoát.
+- Xác định cái gì đếm nhịp lưu: `auto_save` không phải cửa ngõ (hạ xuống `1` vẫn không lưu
+  trong 8 phút); chưa xác nhận có lưu khi thoát.
 - Chưa chụp được `POST /api/service` (tạo ca mới) và nhóm `coupon*`/`ai-match*`/`file_*`.
 
 ## Chưa làm

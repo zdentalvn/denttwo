@@ -123,12 +123,13 @@ PowerShell bằng chuỗi sẽ bị bóc dấu nháy — luôn dùng file với 
 
 1. Click **viewport 3D** trước — nút "New Setup" chỉ enable sau cú click này. Với cửa sổ
    3072×1824, viewport ở khoảng `1540,1000`.
-2. Bấm "New Setup" (`145,386`), nhập tên, OK.
+2. Bấm "New Setup" (`145,386`); hộp thoại hiện ra, đặt tên (`1585,895`) rồi OK (`1538,1003`).
 3. Hộp "Start Guide - New Setup" hiện ra; đóng bằng nút Close (`1975,1265`), hoặc tick
    "Don't show again" (`1064,1264`).
-4. Thanh dưới: mũi tên `1487,1770` → `1740,1770`, rồi OK `1985,1770`.
-5. Setup mới hiện trong cây. **Nhưng** app chưa gửi gì: phải chờ chu kỳ tự lưu
-   (`auto_save`, 7 phút) hoặc đóng app.
+4. Thanh dưới: `Occ Plane` (`1379,1768`), `Arch` (`1582,1768`), `Tooth Setup` (`1789,1768`),
+   `OK` (`1995,1768`). Chỉ sau `Tooth Setup` nút OK mới bật.
+5. Setup mới hiện trong cây với nhánh `Layer: 1`. **Nhưng** app chưa gửi gì: cờ `PrjChanged`
+   trong `SetupFileDate.ini` bật lên, request chỉ ra ở nhịp tự lưu kế tiếp (`auto_save`, 7 phút).
 6. Sau khi có `PERSIST` + `SAVED`, kill app và mở lại: setup mới phải còn trong "Setup List"
    và tải được từ `s3store`.
 

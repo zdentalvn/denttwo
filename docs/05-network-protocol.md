@@ -89,13 +89,21 @@ Trả về `{"message":"Updated successfully."}`. Định dạng `modified_date`
 
 ### Khi nào app lưu
 
-Lưu **không** xảy ra khi bấm OK trong wizard setup, cũng không theo Ctrl+S. App tự lưu theo
-chu kỳ: trường `auto_save` của bản ghi `service` (giá trị gặp: `7`) là số phút giữa hai lần
-lưu tự động. Quan sát: khởi động 14:47, PUT + multiupload xuất hiện 15:20 dù không thao tác
-gì thêm — tức bộ đếm chạy nền, không phụ thuộc thao tác.
+Lưu **không** xảy ra khi bấm OK trong wizard setup, cũng không theo Ctrl+S.
 
-Hệ quả cho giả lập: muốn chứng minh chiều ghi, có thể (a) chờ hết chu kỳ, hoặc (b) phát lại
-đúng byte đã bắt được. Cả hai đều dùng cùng một request.
+Điều kiện đã xác định:
+
+1. `PrjChanged=1` trong `Temp\<ServiceID>\<ServiceHistoryID>\SetupFileDate.ini` — đã có thay đổi
+   cục bộ chưa đẩy lên;
+2. app còn chạy.
+
+Điều kiện **chưa** xác định: cái gì đếm nhịp. Trường `auto_save` của bản ghi `service` (giá trị
+gặp: `7`) trông như số phút, nhưng hạ xuống `1` rồi khởi động lại vẫn **không** thấy PUT trong 8
+phút; bấm vào viewport cũng không kích hoạt. Lần duy nhất quan sát được: khởi động 14:47, PUT +
+multiupload 15:20 — 33 phút sau khi mở app, không thao tác gì thêm. Nghi vấn: chu kỳ cố định
+khoảng 30 phút tính từ lúc mở ca, `auto_save` dùng cho việc khác (ghi `.prj` cục bộ).
+
+Hệ quả cho giả lập: muốn chứng minh chiều ghi ngay, **phát lại đúng byte đã bắt** thay vì chờ.
 
 Mỗi lần lưu, app tải **toàn bộ** gói ca lên lại (27 MB cho ca mẫu), không chỉ phần thay đổi.
 
