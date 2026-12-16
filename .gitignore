@@ -1,0 +1,17 @@
+# lab runtime
+*.pem
+*.pfx
+lab/orm.log
+lab/fw.flag
+lab/s3store/_uploads/
+lab/fixtures/*.bak
+
+# UI automation output
+*.png
+*.log
+
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

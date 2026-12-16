@@ -1,0 +1,44 @@
+# Bản ghi phần đầu của POST /multiupload (bắt ngày 2026-12-16)
+
+Body thật 27 042 044 byte. Dưới đây là phần đầu (text) và phần cuối; dữ liệu zip ở giữa
+được thay bằng dấu `…`.
+
+```
+POST /multiupload HTTP/1.1
+Host: s3.ezdentone.com
+Content-Type: multipart/form-data; boundary=------------------------31dbbd926e8d6794
+Content-Length: 27042044
+```
+
+```
+--------------------------31dbbd926e8d6794
+Content-Disposition: form-data; name="bucketname"
+
+dentone.official.seoul 
+--------------------------31dbbd926e8d6794
+Content-Disposition: form-data; name="prefix"
+
+{
+   "file1" : "2896/78964/79016/165938"
+}
+--------------------------31dbbd926e8d6794
+Content-Disposition: form-data; name="file1"; filename="Setup.zip"
+Content-Type: application/octet-stream
+
+PK… (27 041 582 byte zip) …
+--------------------------31dbbd926e8d6794--
+```
+
+## Nhận xét
+
+- Giá trị part `bucketname` có **một khoảng trắng ở cuối** — đến từ `s3_bucket_name` bị nối
+  thêm. Stub phải `trim()` trước khi ghép key.
+- `prefix` là **JSON** (`{"file1":"…"}`), không phải tiền tố chuỗi thường. Key đích được ghép
+  từ `prefix.file1` + `/` + `filename`.
+- Thư mục đích trùng key của `Setup.zip` cũ → upload là **ghi đè**, không tạo bản mới. Tên mới
+  chỉ xuất hiện khi người dùng đặt tên setup khác (khi đó filename đổi theo).
+- Không có part `acl`, `key` hay `Content-MD5`; mọi thứ dựa vào `prefix`.
+- Response thành công là text thuần: `Successfully uploaded 1 files!`.
+
+Bản ghi thô (không kèm dữ liệu) nằm ở `lab/s3store/_uploads/` khi chạy stub; file zip mẫu dùng
+lại được ở `lab/s3store/2896/78964/79016/165938/Setup.zip`.

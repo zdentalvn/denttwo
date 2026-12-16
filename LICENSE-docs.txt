@@ -1,0 +1,12 @@
+Documentation in this repository (docs/, README.md) is licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may share and adapt the text for any purpose, including commercially,
+provided you give appropriate credit and indicate changes.
+
+Code (lab/, schema/, ui automation) is MIT — see LICENSE.
+
+No Diorco binary is redistributed. The sample Setup.zip and fixture JSON
+contain one real, partly anonymised case and are included for research.
