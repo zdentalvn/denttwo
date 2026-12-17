@@ -24,14 +24,29 @@
 | 6 | PUT | `orm…/api/serviceinfo/any?service_id=&service_history_id=` | ✔ | **lưu** setup |
 | 7 | POST | `s3…/s3url` | ✔ | xin URL presign |
 | 8 | POST | `s3…/multiupload` | ✔ | **tải gói lên** (multipart) |
-| 9 | — | `%s/ai-match/get-study-id` | chuỗi | AI match |
-| 10 | — | `%s/ai-match/search-similar-cases` | chuỗi | AI match |
+| 9 | POST | `ai-match-tns-api.ezdentone.com/ai-match/get-study-id` | tĩnh | body `{}`, xem doc 09 |
+| 10 | POST | `ai-match-tns-api.ezdentone.com/ai-match/search-similar-cases` | tĩnh | body JSON, trả URL → `ShellExecuteW` |
 | 11 | — | `%s/file_upload`, `%s/file_download?serviceid=` | chuỗi | tải/up file phụ |
 | 12 | GET | `orm…/api/couponcount`, `/couponisfree`; POST `/couponuse` | chuỗi | coupon |
 | 13 | GET/POST | `signin.ezdentone.com/paymentwall/coin.php` | chuỗi | coin |
 | 14 | GET | `http://advanced.ezdentone.com:5003/api/hyper` | chuỗi | |
 
 Endpoint 1–8 đã có request/response thật. 9–14 mới chỉ thấy chuỗi trong binary.
+
+## Dịch vụ AI Match (dựng lại tĩnh)
+
+Không bắt được traffic (bản cài thiếu `AIMatch\AutoMakeAIMatchData.exe`), nhưng toàn bộ chuỗi
+và hàm đã đọc được — chi tiết ở doc 09. Tóm tắt phần giao thức:
+
+- Host riêng, cứng trong binary: `ai-match-tns-api.ezdentone.com` (`0xb4dd2c`), **không** lấy
+  từ `ORM_DNS`, nên muốn offline phải thêm vào hosts riêng.
+- Cả hai request đều `POST` bằng `libcurl` qua helper dùng chung `FUN_00452740`, kèm header
+  `Authorization: Bearer a0f0bdb3-b566-11f0-938f-0a44a29a09be` (token cứng, không đổi theo
+  phiên), timeout `0xd` giây.
+- `/ai-match/get-study-id` body `{}`; `/ai-match/search-similar-cases` body JSON có thứ tự
+  trường cố định: `name, sex, birth_date, dentition_stage, study_id, arch_type, molar_relation,
+  vertical_relation, transverse_relation, relations[], mx_tooth_num[], md_tooth_num[], original`.
+- Thành công thì `ShellExecuteW("open", <url trả về>)` — tức mở trình duyệt, không tải gì về.
 
 ## Request/response thật
 
@@ -169,4 +184,6 @@ chứ không phải chuỗi thường — đọc sai sẽ tạo sai key.
 ## Giới hạn hiện tại
 
 Chưa bắt được: `POST /api/service` (tạo ca), `coupon*`, `ai-match*`, `file_*`. Trình tự gọi
-khi tạo ca mới và ngữ nghĩa các mã `*_RESPONSE` vẫn là khoảng trống.
+khi tạo ca mới và ngữ nghĩa các mã `*_RESPONSE` vẫn là khoảng trống. Riêng `ai-match*` đã dựng
+lại đầy đủ bằng phân tích tĩnh (xem trên và doc 09) nhưng chưa có một request thật nào để đối
+chiếu — đặc biệt là phần `study_id`, vốn do server cấp.

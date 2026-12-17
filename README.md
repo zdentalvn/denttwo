@@ -37,6 +37,8 @@ docs/04-licensing.md           NSSdkApi, serial, coupon/coin
 docs/05-network-protocol.md    host, endpoint, request/response thật
 docs/06-offline-reproduction.md  dựng lab offline từ đầu (hosts, cert, stub)
 docs/07-status-todo.md         việc đã làm / còn lại
+docs/08-viewer-and-tools.md    trình xem 3D, chỉnh răng, mô phỏng, xuất STL
+docs/09-ai-match-pipeline.md   chuỗi gọi AI Match (chỉ đọc tĩnh)
 lab/orm-stub.js                stub MITM (fixture, presign cục bộ, lưu upload)
 lab/fixtures/                  response mẫu đã bắt
 lab/captures/                  log phiên thật đã lọc
